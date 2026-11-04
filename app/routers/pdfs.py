@@ -446,12 +446,11 @@ def pdf_evento_cotizacion(
 
 @router.get("/renta/{id_renta}/trabajadores")
 def pdf_renta_trabajadores(id_renta: int, db: Session = Depends(get_db)):
-    from app.routers.rentas import Renta, DetalleRenta
-    renta = db.query(Renta).filter(Renta.id_renta == id_renta).first()
+    renta = db.query(models.Renta).filter(models.Renta.id_renta == id_renta).first()
     if not renta:
         raise HTTPException(404, "Renta no encontrada")
 
-    detalles = db.query(DetalleRenta).filter(DetalleRenta.id_renta == id_renta).all()
+    detalles = db.query(models.DetalleRenta).filter(models.DetalleRenta.id_renta == id_renta).all()
     articulos = []
     for d in detalles:
         art = db.query(models.Articulo).filter(
@@ -473,12 +472,11 @@ def pdf_renta_cotizacion(
     payload: CotizacionPayload,
     db: Session = Depends(get_db),
 ):
-    from app.routers.rentas import Renta, DetalleRenta
-    renta = db.query(Renta).filter(Renta.id_renta == id_renta).first()
+    renta = db.query(models.Renta).filter(models.Renta.id_renta == id_renta).first()
     if not renta:
         raise HTTPException(404, "Renta no encontrada")
 
-    detalles = db.query(DetalleRenta).filter(DetalleRenta.id_renta == id_renta).all()
+    detalles = db.query(models.DetalleRenta).filter(models.DetalleRenta.id_renta == id_renta).all()
     articulos = []
     for d in detalles:
         art = db.query(models.Articulo).filter(
