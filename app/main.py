@@ -24,7 +24,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://mozzarella-sistema.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -46,7 +46,7 @@ app.include_router(router_cajon,            dependencies=[Depends(obtener_usuari
 # ── Solo jefe ───────────────────────────────────────────────────────────
 app.include_router(rentas.router,           dependencies=[Depends(solo_jefe)])
 app.include_router(clientes.router,         dependencies=[Depends(solo_jefe)])
-app.include_router(dashboard.router, dependencies=[Depends(solo_jefe)])
+app.include_router(dashboard.router,        dependencies=[Depends(solo_jefe)])
 
 
 @app.get("/")
