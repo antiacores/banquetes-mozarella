@@ -5,7 +5,7 @@ import {
   PackageMinus, ShoppingBag, LogOut, User, Users, KeyRound
 } from "lucide-react";
 import { useAuth, esJefe } from "../../lib/AuthContext";
-import { api } from "../../lib/api";
+import { api, MODO_DEMO } from "../../lib/api";
 import { Modal, Campo, Input, Boton } from "../ui";
 import LOGO_B64 from "../../assets/logo.js";
 
@@ -164,6 +164,11 @@ export default function Layout() {
       )}
 
       <main className="flex-1 md:ml-56 pt-14 md:pt-0 min-h-screen">
+        {MODO_DEMO && (
+          <p className="bg-gold-pale text-gold-deep text-xs text-center px-4 py-2">
+            Demostración con datos ficticios. Al recargar la página, todo vuelve a su estado inicial.
+          </p>
+        )}
         <Outlet />
       </main>
 

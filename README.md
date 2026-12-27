@@ -46,6 +46,18 @@ flowchart LR
     A --> P[ReportLab<br/>PDF]
 ```
 
+## Demo
+
+La interfaz puede publicarse como demostración, sin API ni base de datos: `VITE_MODO_DEMO=true` activa una API simulada que responde dentro del navegador (`frontend/src/demo`). Los datos son ficticios, y lo que haga cada visitante se borra al recargar la página.
+
+En Vercel, crea un proyecto **aparte** del sitio en uso, con `frontend` como carpeta raíz y esa variable. Para verla en local:
+
+```bash
+cd frontend
+npm install
+VITE_MODO_DEMO=true npm run dev
+```
+
 ## Correrlo en local
 
 Necesitas Python 3.11, Node 22 y PostgreSQL. Todos los comandos parten de la raíz del repositorio.
