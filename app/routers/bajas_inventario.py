@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from datetime import date
 from app.database import get_db
 from app import models
+from app.inventario import descontar_baja, revertir_baja
 from app.routers.auth import obtener_usuario_actual, UsuarioActual
 
 router = APIRouter(prefix="/bajas", tags=["Bajas de Inventario"])
@@ -80,8 +81,7 @@ def registrar_baja(
     if usuario.perfil == "jefe":
         estado = "aprobada"
         # Jefe: descontar inventario inmediatamente
-        articulo.cantidad_total      = max(0, articulo.cantidad_total - datos.cantidad)
-        articulo.cantidad_disponible = max(0, articulo.cantidad_disponible - datos.cantidad)
+        descontar_baja(db, datos.id_articulo, datos.cantidad)
     else:
         estado = "pendiente"
         # Almacén: NO descontar todavía, esperar aprobación del jefe
@@ -131,12 +131,7 @@ def autorizar_baja(
         baja.estado_autorizacion = "aprobada"
         baja.notas_jefe = datos.notas_jefe
         # Descontar inventario ahora que el jefe aprobó
-        articulo = db.query(models.Articulo).filter(
-            models.Articulo.id_articulo == baja.id_articulo
-        ).first()
-        if articulo:
-            articulo.cantidad_total      = max(0, articulo.cantidad_total - baja.cantidad)
-            articulo.cantidad_disponible = max(0, articulo.cantidad_disponible - baja.cantidad)
+        descontar_baja(db, baja.id_articulo, baja.cantidad)
         mensaje = "Baja aprobada e inventario actualizado."
 
     elif datos.accion == "rechazar":
@@ -168,12 +163,7 @@ def eliminar_baja(
 
     # Solo revertir inventario si estaba aprobada
     if baja.estado_autorizacion == "aprobada":
-        articulo = db.query(models.Articulo).filter(
-            models.Articulo.id_articulo == baja.id_articulo
-        ).first()
-        if articulo:
-            articulo.cantidad_total      += baja.cantidad
-            articulo.cantidad_disponible += baja.cantidad
+        revertir_baja(db, baja.id_articulo, baja.cantidad)
 
     db.delete(baja)
     db.commit()

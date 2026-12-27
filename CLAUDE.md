@@ -33,11 +33,11 @@ No hay pruebas automáticas. Prueba a mano el flujo que cambies, con una base lo
 
 ## Cuidado con el inventario
 
-Las existencias cambian en **dos lugares**: los triggers de `database/02_triggers.sql` y el código de `bajas_inventario.py`, `eventos.py`, `articulos.py` y `detalle_evento.py`. Antes de tocar cantidades:
-
-1. Revisa qué triggers están activos en la base donde se va a usar.
-2. Comprueba `cantidad_total` y `cantidad_disponible` antes y después de la operación.
-3. Confirma que cada movimiento se descuente una sola vez.
+- **Las bajas se descuentan solo en `app/inventario.py`.** No ajustes existencias por bajas en otro archivo ni con triggers: antes se hacía en los dos lados y cada baja se descontaba dos veces.
+- Una baja pendiente o rechazada **no** cambia existencias; solo la aprobada.
+- Asignar artículos a un evento tampoco las cambia: lo apartado se calcula al consultar, sumando los eventos activos.
+- `trg_reposicion` es el único trigger de existencias que queda: suma las reposiciones.
+- Si tocas cantidades, comprueba `cantidad_total` y `cantidad_disponible` antes y después.
 
 ## Otros detalles
 

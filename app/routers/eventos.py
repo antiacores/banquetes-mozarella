@@ -5,6 +5,7 @@ from typing import Optional
 from pydantic import BaseModel
 from app.database import get_db
 from app import models
+from app.inventario import descontar_baja
 
 router = APIRouter(prefix="/eventos", tags=["Eventos"])
 
@@ -148,14 +149,8 @@ def finalizar_evento(
         db.add(baja)
 
         # 4. Descontar del inventario SOLO lo no devuelto
-        #    (NO se toca cantidad_disponible — eso lo maneja el trigger de bajas)
-        #    Solo actualizamos cantidad_total para reflejar la pérdida permanente
-        articulo = db.query(models.Articulo).filter(
-            models.Articulo.id_articulo == item.id_articulo
-        ).first()
+        articulo = descontar_baja(db, item.id_articulo, no_devuelto)
         if articulo:
-            articulo.cantidad_total = max(0, articulo.cantidad_total - no_devuelto)
-            # cantidad_disponible la maneja el trigger trg_baja_inventario
             bajas_registradas.append({
                 "articulo":    articulo.nombre,
                 "no_devuelto": no_devuelto,
