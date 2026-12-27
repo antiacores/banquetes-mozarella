@@ -4,6 +4,8 @@ Aplicación web para una empresa que renta mobiliario y decoración para eventos
 
 La desarrollé de principio a fin como proyecto freelance: base de datos, API, interfaz y despliegue.
 
+**[Probar la demo](https://demo-banquetes.vercel.app)** · sin registro, con datos ficticios que se borran al recargar.
+
 ![Detalle de un evento, con aviso de stock insuficiente y artículos asignados](docs/capturas/evento.png)
 
 > Las capturas usan datos y logo ficticios.
