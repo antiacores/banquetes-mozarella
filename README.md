@@ -54,7 +54,7 @@ Necesitas Python 3.11, Node 22 y PostgreSQL. Todos los comandos parten de la ra�
 
 ```bash
 createdb banquetes
-for n in 01 02 03 04 05 07 09 10 11; do
+for n in 01 02 03 04 05 07 09 10 11 12; do
   psql -d banquetes -v ON_ERROR_STOP=1 -f database/${n}_*.sql
 done
 ```
@@ -111,7 +111,6 @@ docs/         Capturas
 ## Próximos pasos
 
 - Pruebas automáticas, empezando por los movimientos de inventario.
-- Reunir el ajuste de existencias en un solo lugar: hoy participan los triggers y la API.
 - Conectar los módulos de proveedores y reposiciones, que ya tienen código pero no están activos.
 - Leer de una variable de entorno los orígenes permitidos por la API.
 
