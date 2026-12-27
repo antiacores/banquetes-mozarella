@@ -42,6 +42,15 @@ export function AuthProvider({ children }) {
     return data.perfil; // devuelve perfil para redirigir
   }
 
+  /** Entra a la demo sin contraseña. perfil: 'jefe' o 'almacen' */
+  function entrarDemo(perfil) {
+    const nombre = "Visitante";
+    localStorage.setItem("token", "demo");
+    localStorage.setItem("perfil", perfil);
+    localStorage.setItem("nombre", nombre);
+    setUsuario({ perfil, nombre });
+  }
+
   function logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("perfil");
@@ -51,7 +60,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ usuario, login, logout, cargando }}>
+    <AuthContext.Provider value={{ usuario, login, entrarDemo, logout, cargando }}>
       {children}
     </AuthContext.Provider>
   );

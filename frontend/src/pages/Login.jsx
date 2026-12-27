@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/AuthContext";
+import { MODO_DEMO } from "../lib/api";
 import LOGO_B64 from "../assets/logo.js";
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, entrarDemo } = useAuth();
   const navigate  = useNavigate();
 
   const [correo, setCorreo]     = useState("");
@@ -29,6 +30,11 @@ export default function Login() {
     }
   }
 
+  function probarDemo(perfil) {
+    entrarDemo(perfil);
+    navigate(perfil === "jefe" ? "/" : "/articulos");
+  }
+
   return (
     <div className="min-h-screen bg-mist flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
@@ -37,7 +43,27 @@ export default function Login() {
           <img src={LOGO_B64} alt="Eventos Mozzarella" className="h-16 w-auto" />
         </div>
 
-        {/* Tarjeta */}
+        {MODO_DEMO ? (
+          <div className="bg-paper rounded-2xl border border-line p-8">
+            <h1 className="font-display text-xl font-semibold mb-1">Demostración</h1>
+            <p className="text-sm text-ink-soft mb-6">
+              Clientes, artículos y precios son ficticios. Prueba lo que quieras: todo vuelve
+              a su estado inicial al recargar la página.
+            </p>
+            <div className="flex flex-col gap-3">
+              <button type="button" onClick={() => probarDemo("jefe")}
+                className="w-full bg-ink text-white rounded-lg py-2.5 text-sm font-medium
+                           hover:bg-ink/90 transition-colors">
+                Entrar como jefe
+              </button>
+              <button type="button" onClick={() => probarDemo("almacen")}
+                className="w-full border border-line rounded-lg py-2.5 text-sm font-medium
+                           hover:bg-mist transition-colors">
+                Entrar como almacén
+              </button>
+            </div>
+          </div>
+        ) : (
         <div className="bg-paper rounded-2xl border border-line p-8">
           <h1 className="font-display text-xl font-semibold mb-1">Bienvenido</h1>
           <p className="text-sm text-ink-soft mb-6">Inicia sesión para continuar</p>
@@ -83,6 +109,7 @@ export default function Login() {
             </button>
           </form>
         </div>
+        )}
 
         <p className="text-xs text-ink-soft text-center mt-4">
           Eventos Mozzarella © {new Date().getFullYear()}

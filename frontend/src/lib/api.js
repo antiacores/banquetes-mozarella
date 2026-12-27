@@ -9,6 +9,13 @@ export const api = axios.create({
   baseURL: API_URL,
 });
 
+// En la demo responde una API simulada, sin conectarse a ningún servidor.
+// Sin la variable, este bloque y src/demo no se incluyen en la publicación.
+export const MODO_DEMO = import.meta.env.VITE_MODO_DEMO === "true";
+if (import.meta.env.VITE_MODO_DEMO === "true") {
+  api.defaults.adapter = async config => (await import("../demo/servidor")).responder(config);
+}
+
 // ---------- Dashboard ----------
 export async function obtenerResumenDashboard() {
   const { data } = await api.get("/dashboard/resumen");

@@ -39,6 +39,12 @@ No hay pruebas automáticas. Prueba a mano el flujo que cambies, con una base lo
 - `trg_reposicion` es el único trigger de existencias que queda: suma las reposiciones.
 - Si tocas cantidades, comprueba `cantidad_total` y `cantidad_disponible` antes y después.
 
+## Demo en el navegador
+
+- `frontend/src/demo` simula la API con datos ficticios cuando `VITE_MODO_DEMO=true`. Sin esa variable no se incluye en la publicación.
+- Nunca pongas esa variable en el proyecto de Vercel que usa el cliente.
+- Si cambias una regla o ruta en `app/routers`, actualiza también `demo/servidor.js`.
+
 ## Otros detalles
 
 - `proveedores.py` y `reposiciones.py` existen, pero no están registrados en `main.py`, y sus pantallas no tienen ruta.
