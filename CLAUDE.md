@@ -1,0 +1,52 @@
+# CLAUDE.md
+
+Guía para asistentes de IA (y personas) que trabajen en este repositorio.
+
+## Proyecto
+
+Sistema de inventario, eventos y rentas para una empresa de banquetes. Se hizo para un cliente: trata cada cambio que llegue a `main` como un cambio en producción. Resumen e instalación en [README.md](README.md).
+
+## Estructura
+
+- `app/`: API con FastAPI. Un archivo por módulo en `routers/`; tablas en `models.py`.
+- `database/`: scripts SQL numerados que se corren a mano y en orden. No hay herramienta de migraciones.
+- `frontend/src/`: `pages/` (pantallas), `components/` (piezas) y `lib/` (API, sesión, búsqueda, PDF).
+
+## Comandos
+
+```bash
+uvicorn app.main:app --reload   # API, desde la raíz
+cd frontend && npm run dev      # interfaz
+cd frontend && npm run build    # comprobar que compila
+cd frontend && npm run lint     # oxlint
+```
+
+No hay pruebas automáticas. Prueba a mano el flujo que cambies, con una base local y datos ficticios.
+
+## Reglas
+
+- **Español** en textos, comentarios, nombres de dominio y commits.
+- **Secretos solo en `.env`.** Ni contraseñas, ni llaves, ni datos reales de clientes en el código, los scripts SQL, las capturas o los commits.
+- **Cambios de base de datos:** crea un script nuevo con el número siguiente, que se pueda correr dos veces sin dañar nada. No edites los anteriores.
+- **Permisos en la API.** Un módulo solo para el jefe lleva `Depends(solo_jefe)`; ocultarlo en la pantalla no basta.
+- Un router nuevo no funciona hasta registrarlo en `app/main.py`.
+
+## Cuidado con el inventario
+
+Las existencias cambian en **dos lugares**: los triggers de `database/02_triggers.sql` y el código de `bajas_inventario.py`, `eventos.py`, `articulos.py` y `detalle_evento.py`. Antes de tocar cantidades:
+
+1. Revisa qué triggers están activos en la base donde se va a usar.
+2. Comprueba `cantidad_total` y `cantidad_disponible` antes y después de la operación.
+3. Confirma que cada movimiento se descuente una sola vez.
+
+## Otros detalles
+
+- `proveedores.py` y `reposiciones.py` existen, pero no están registrados en `main.py`, y sus pantallas no tienen ruta.
+- `components/layout/Sidebar.jsx` no se usa; el menú activo está en `Layout.jsx`.
+- `allow_origins` en `app/main.py` solo incluye el sitio publicado.
+- Los PDF se descargan con un enlace creado al momento (`lib/pdf.js`) para que funcionen en celular.
+
+## Git
+
+- No trabajes directo en `main`. Una rama por cambio (`feature/…`, `fix/…`, `docs/…`) y pull request.
+- Mensajes en español que digan qué cambia y por qué.
