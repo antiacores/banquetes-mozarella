@@ -51,6 +51,7 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
   }
 
   async function eliminar(id) {
+    if (!confirm("¿Quitar este artículo de la lista de cajón?")) return;
     try {
       await api.delete(`/cajon/${id}`);
       setItems(prev => prev.filter(i => i.id_cajon !== id));

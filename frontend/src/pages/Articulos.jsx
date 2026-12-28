@@ -141,6 +141,7 @@ export default function Articulos() {
 
   async function quitarImagen(id, e) {
     e.stopPropagation();
+    if (!confirm("¿Quitar la foto de este artículo?")) return;
     try {
       await api.delete(`/imagenes/articulo/${id}`);
       await cargar();
