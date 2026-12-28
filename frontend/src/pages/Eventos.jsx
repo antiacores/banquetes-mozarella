@@ -112,7 +112,7 @@ export default function Eventos() {
     const esFinalizado = ev.estado === "finalizado";
 
     return (
-      <div className="flex items-center gap-3 px-4 py-3.5 border-b border-line last:border-0 hover:bg-mist/50 group">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 px-4 py-3.5 border-b border-line last:border-0 hover:bg-mist/50 group">
         <button
           onClick={() => navigate(`/eventos/${ev.id_evento}`)}
           className="flex items-center gap-4 min-w-0 flex-1 text-left"
@@ -121,27 +121,31 @@ export default function Eventos() {
             <span className="text-[10px] uppercase text-ink-soft leading-none font-medium">{mes}</span>
             <span className="font-display text-sm font-semibold leading-tight">{dia}</span>
           </div>
+          {/* line-clamp y no truncate: truncate ensancha toda la página en celular */}
           <div className="min-w-0">
-            <p className="text-sm font-medium truncate">{ev.nombre_cliente || "Sin nombre de cliente"}</p>
-            <p className="text-xs text-ink-soft truncate">
+            <p className="text-sm font-medium line-clamp-2 sm:line-clamp-1 wrap-anywhere">{ev.nombre_cliente || "Sin nombre de cliente"}</p>
+            <p className="text-xs text-ink-soft line-clamp-2 sm:line-clamp-1 wrap-anywhere">
               {ev.tipo} · {ev.lugar || "Sin lugar"} · {ev.num_invitados ?? "?"} invitados
             </p>
           </div>
         </button>
 
-        {puedeEditar ? (
-          <button
-            onClick={() => { setEditandoEstado(ev); setNuevoEstado(ev.estado); }}
-            className="shrink-0 group/estado" title="Cambiar estado"
-          >
-            <Badge tono={TONO_ESTADO[ev.estado] || "neutro"}>
-              {ev.estado}
-              <Pencil size={10} className="inline ml-1 opacity-0 group-hover/estado:opacity-60" />
-            </Badge>
-          </button>
-        ) : (
-          <Badge tono={TONO_ESTADO[ev.estado] || "neutro"}>{ev.estado}</Badge>
-        )}
+        {/* En celular el estado baja a su propio renglón, alineado con el nombre */}
+        <div className="order-last w-full pl-16 sm:order-none sm:w-auto sm:pl-0 shrink-0">
+          {puedeEditar ? (
+            <button
+              onClick={() => { setEditandoEstado(ev); setNuevoEstado(ev.estado); }}
+              className="shrink-0 group/estado" title="Cambiar estado"
+            >
+              <Badge tono={TONO_ESTADO[ev.estado] || "neutro"}>
+                {ev.estado}
+                <Pencil size={10} className="inline ml-1 opacity-0 group-hover/estado:opacity-60" />
+              </Badge>
+            </button>
+          ) : (
+            <Badge tono={TONO_ESTADO[ev.estado] || "neutro"}>{ev.estado}</Badge>
+          )}
+        </div>
 
         <button onClick={() => navigate(`/eventos/${ev.id_evento}`)}>
           <ChevronRight size={16} className="text-ink-soft" />

@@ -98,7 +98,7 @@ export default function ModalCotizacion({ abierto, onCerrar, urlPdf }) {
               <div key={idx} className="flex gap-2 items-center">
                 <Input placeholder="Nombre del extra" value={ex.nombre}
                   onChange={e => actualizarExtra(idx, "nombre", e.target.value)}
-                  className="flex-1" />
+                  className="flex-1 min-w-0" />
                 <Input type="number" min="0" step="0.01" placeholder="$0" value={ex.monto}
                   onChange={e => actualizarExtra(idx, "monto", e.target.value)}
                   className="w-28" />

@@ -101,7 +101,7 @@ export default function Clientes() {
 
   return (
     <div className="px-6 py-8 max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <p className="text-xs font-medium text-gold-deep uppercase tracking-wider mb-1">Operación</p>
           <h1 className="font-display text-2xl font-semibold">Clientes</h1>
@@ -130,30 +130,31 @@ export default function Clientes() {
           <div className="flex flex-col">
             {clientesFiltrados.map(c => (
               <div key={c.id_cliente}
-                className="flex items-center gap-3 px-4 py-3.5 border-b border-line last:border-0
+                className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-1 px-4 py-3.5 border-b border-line last:border-0
                            hover:bg-mist/50 group">
                 <button
                   onClick={() => verDetalle(c.id_cliente)}
-                  className="flex-1 text-left min-w-0"
+                  className="flex-1 basis-full sm:basis-0 text-left min-w-0"
                 >
                   <p className="text-sm font-medium">{c.nombre}</p>
-                  <div className="flex items-center gap-3 mt-0.5">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">
                     {c.telefono && (
                       <span className="text-xs text-ink-soft flex items-center gap-1">
-                        <Phone size={11} /> {c.telefono}
+                        <Phone size={11} className="shrink-0" /> {c.telefono}
                       </span>
                     )}
                     {c.correo && (
                       <span className="text-xs text-ink-soft flex items-center gap-1">
-                        <Mail size={11} /> {c.correo}
+                        <Mail size={11} className="shrink-0" />
+                        <span className="wrap-anywhere">{c.correo}</span>
                       </span>
                     )}
                   </div>
                 </button>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
                   {c.total_eventos > 0 && (
-                    <span className="text-xs text-ink-soft">
+                    <span className="text-xs text-ink-soft mr-auto sm:mr-0">
                       {c.total_eventos} evento{c.total_eventos !== 1 ? "s" : ""}
                     </span>
                   )}
@@ -221,12 +222,13 @@ export default function Clientes() {
             <div className="flex flex-col gap-1.5">
               {detalle.telefono && (
                 <p className="text-sm flex items-center gap-2 text-ink-soft">
-                  <Phone size={14} /> {detalle.telefono}
+                  <Phone size={14} className="shrink-0" /> {detalle.telefono}
                 </p>
               )}
               {detalle.correo && (
                 <p className="text-sm flex items-center gap-2 text-ink-soft">
-                  <Mail size={14} /> {detalle.correo}
+                  <Mail size={14} className="shrink-0" />
+                  <span className="wrap-anywhere">{detalle.correo}</span>
                 </p>
               )}
               {detalle.notas && (

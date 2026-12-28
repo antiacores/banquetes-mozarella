@@ -229,14 +229,14 @@ export default function DetalleEvento() {
         <ArrowLeft size={15} /> Volver a eventos
       </button>
 
-      <div className="flex items-start justify-between mb-1">
+      <div className="flex flex-col sm:flex-row items-start justify-between gap-3 mb-3 sm:mb-1">
         <div>
           <p className="text-xs font-medium text-gold-deep uppercase tracking-wider mb-1">{evento.tipo}</p>
           <h1 className="font-display text-2xl font-semibold">
             {evento.nombre_cliente || "Sin nombre de cliente"}
           </h1>
         </div>
-        <div className="flex gap-2 flex-wrap justify-end">
+        <div className="flex gap-2 flex-wrap sm:justify-end">
           <Boton variante="fantasma" onClick={() => abrirPdf(`/pdf/evento/${id}/trabajadores`)}>
             <span className="flex items-center gap-1.5"><Download size={15} /> Trabajadores</span>
           </Boton>
@@ -282,7 +282,7 @@ export default function DetalleEvento() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {puedeEditar && !esFinalizado && (
           <div>
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h2 className="font-display text-base font-semibold">Seleccionar artículos</h2>
               <Boton variante="dorado" onClick={guardarChecklist} disabled={guardandoChecklist}>
                 {guardandoChecklist ? "Guardando..." : "Guardar selección"}
@@ -305,8 +305,9 @@ export default function DetalleEvento() {
             )}
           </h2>
           <div className="bg-paper rounded-xl border border-line overflow-hidden">
-            <table className="w-full text-sm">
-              <thead>
+            {/* En pantallas chicas cada fila se acomoda como tarjeta, con flex; desde sm vuelve a ser tabla */}
+            <table className="block sm:table w-full text-sm">
+              <thead className="hidden sm:table-header-group">
                 <tr className="border-b border-line text-left text-xs text-ink-soft uppercase tracking-wide">
                   <th className="px-3 py-3 font-medium">Artículo</th>
                   <th className="px-3 py-3 font-medium text-right">Aprtd.</th>
@@ -315,10 +316,12 @@ export default function DetalleEvento() {
                   {puedeEditar && !esFinalizado && <th className="px-3 py-3"></th>}
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="block sm:table-row-group">
                 {detalles.map(d => (
-                  <tr key={d.id_detalle} className="border-b border-line last:border-0 group/row">
-                    <td className="px-3 py-2.5 font-medium text-xs leading-tight">
+                  <tr key={d.id_detalle}
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-3 py-2.5 sm:table-row
+                               border-b border-line last:border-0 group/row">
+                    <td className="order-1 flex-1 basis-[calc(100%-3rem)] sm:px-3 sm:py-2.5 font-medium text-xs leading-tight">
                       {d.nombre_articulo}
                       <span className={`block text-xs font-normal ${
                         d.cantidad_disponible_real < d.cantidad_asignada ? "text-alert" : "text-ink-soft"
@@ -326,8 +329,11 @@ export default function DetalleEvento() {
                         {d.cantidad_disponible_real} disp. real
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 text-right font-medium">{d.cantidad_asignada}</td>
-                    <td className="px-3 py-2.5 text-right">
+                    <td className="order-3 flex items-center gap-1 sm:table-cell sm:px-3 sm:py-2.5 text-right font-medium">
+                      <span className="sm:hidden text-xs font-normal text-ink-soft">Apartados</span> {d.cantidad_asignada}
+                    </td>
+                    <td className="order-3 flex items-center gap-1 sm:table-cell sm:px-3 sm:py-2.5 text-right">
+                      <span className="sm:hidden text-xs font-normal text-ink-soft">Devueltos</span>
                       {!esFinalizado ? (
                         <button onClick={() => { setModalDevolucion(d); setCantDevuelta(d.cantidad_devuelta || 0); }}
                           className="text-xs hover:underline">
@@ -342,7 +348,8 @@ export default function DetalleEvento() {
                       )}
                     </td>
                     {puedeEditar && (
-                      <td className="px-3 py-2.5 text-right">
+                      <td className="order-3 flex items-center gap-1 sm:table-cell sm:px-3 sm:py-2.5 text-right">
+                        <span className="sm:hidden text-xs font-normal text-ink-soft">Precio</span>
                         {!esFinalizado && editandoPrecio === d.id_detalle ? (
                           <div className="flex items-center gap-1 justify-end">
                             <span className="text-xs text-ink-soft">$</span>
@@ -377,7 +384,7 @@ export default function DetalleEvento() {
                       </td>
                     )}
                     {puedeEditar && !esFinalizado && (
-                      <td className="px-3 py-2.5 text-right">
+                      <td className="order-2 sm:px-3 sm:py-2.5 text-right">
                         <button onClick={() => eliminarDetalle(d.id_detalle)}
                           className="text-ink-soft hover:text-alert opacity-0 group-hover/row:opacity-100 transition-opacity">
                           ✕
@@ -387,8 +394,8 @@ export default function DetalleEvento() {
                   </tr>
                 ))}
                 {detalles.length === 0 && (
-                  <tr>
-                    <td colSpan={puedeEditar ? 5 : 3} className="px-4 py-8 text-center text-ink-soft">
+                  <tr className="block sm:table-row">
+                    <td colSpan={puedeEditar ? 5 : 3} className="block sm:table-cell px-4 py-8 text-center text-ink-soft">
                       {puedeEditar
                         ? "Selecciona artículos del inventario y guarda la selección."
                         : "No hay artículos asignados a este evento todavía."}
@@ -413,8 +420,8 @@ export default function DetalleEvento() {
                 <span className="ml-2 text-xs font-normal">({cajon.length})</span>
               </h3>
               <div className="bg-paper rounded-xl border border-line overflow-hidden">
-                <table className="w-full text-sm">
-                  <thead>
+                <table className="block sm:table w-full text-sm">
+                  <thead className="hidden sm:table-header-group">
                     <tr className="border-b border-line text-left text-xs text-ink-soft uppercase tracking-wide">
                       <th className="px-3 py-2.5 font-medium">Artículo</th>
                       <th className="px-3 py-2.5 font-medium text-ink-soft">Modelo/Color</th>
@@ -422,14 +429,20 @@ export default function DetalleEvento() {
                       {puedeEditar && <th className="px-3 py-2.5 font-medium text-right">Precio</th>}
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="block sm:table-row-group">
                     {cajon.map(c => (
-                      <tr key={c.id_cajon} className="border-b border-line last:border-0">
-                        <td className="px-3 py-2 font-medium text-xs">{c.nombre}</td>
-                        <td className="px-3 py-2 text-xs text-ink-soft">{c.modelo_color || "—"}</td>
-                        <td className="px-3 py-2 text-right text-xs font-medium">{c.cantidad}</td>
+                      <tr key={c.id_cajon}
+                        className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 sm:table-row border-b border-line last:border-0">
+                        <td className="w-full sm:w-auto sm:px-3 sm:py-2 font-medium text-xs">{c.nombre}</td>
+                        <td className="sm:px-3 sm:py-2 text-xs text-ink-soft">
+                          <span className="sm:hidden">Modelo/Color: </span>{c.modelo_color || "—"}
+                        </td>
+                        <td className="sm:px-3 sm:py-2 text-right text-xs font-medium">
+                          <span className="sm:hidden text-xs font-normal text-ink-soft">Cant. </span>{c.cantidad}
+                        </td>
                         {puedeEditar && (
-                          <td className="px-3 py-2 text-right">
+                          <td className="flex items-center gap-1 sm:table-cell sm:px-3 sm:py-2 text-right">
+                            <span className="sm:hidden text-xs font-normal text-ink-soft">Precio</span>
                             {editandoPrecioCajon === c.id_cajon ? (
                               <div className="flex items-center gap-1 justify-end">
                                 <span className="text-xs text-ink-soft">$</span>
@@ -532,7 +545,7 @@ export default function DetalleEvento() {
               Registra cuántas piezas regresaron. Lo que no regrese se dará de baja con el motivo que indiques.
             </p>
             <div className="flex flex-col gap-0 rounded-xl border border-line overflow-hidden">
-              <div className="grid grid-cols-12 gap-2 px-3 py-2 bg-mist text-xs font-medium
+              <div className="hidden sm:grid grid-cols-12 gap-2 px-3 py-2 bg-mist text-xs font-medium
                               text-ink-soft uppercase tracking-wide border-b border-line">
                 <span className="col-span-4">Artículo</span>
                 <span className="col-span-2 text-right">Salió</span>
@@ -545,17 +558,20 @@ export default function DetalleEvento() {
                   <div key={fila.id_detalle}
                     className={`grid grid-cols-12 gap-2 px-3 py-2.5 items-center border-b border-line last:border-0
                                 ${noDevuelto > 0 ? "bg-alert-pale/30" : ""}`}>
-                    <span className="col-span-4 text-sm font-medium leading-tight truncate"
+                    <span className="col-span-12 sm:col-span-4 text-sm font-medium leading-tight truncate"
                       title={fila.nombre_articulo}>{fila.nombre_articulo}</span>
-                    <span className="col-span-2 text-right text-sm">{fila.cantidad_asignada}</span>
-                    <div className="col-span-2 flex justify-end">
+                    <span className="col-span-5 sm:col-span-2 sm:text-right text-sm">
+                      <span className="sm:hidden text-xs font-normal text-ink-soft">Salió </span>{fila.cantidad_asignada}
+                    </span>
+                    <div className="col-span-7 sm:col-span-2 flex items-center justify-end gap-2">
+                      <span className="sm:hidden text-xs font-normal text-ink-soft">Regresó</span>
                       <input type="number" min="0" max={fila.cantidad_asignada}
                         value={fila.cantidad_devuelta}
                         onChange={e => actualizarFila(idx, "cantidad_devuelta", Number(e.target.value))}
                         className="w-16 text-center text-sm border border-line rounded-lg py-1
                                    focus:outline-none focus:ring-2 focus:ring-gold/40" />
                     </div>
-                    <div className="col-span-4">
+                    <div className="col-span-12 sm:col-span-4">
                       {noDevuelto > 0 ? (
                         <Select value={fila.motivo_baja}
                           onChange={e => actualizarFila(idx, "motivo_baja", e.target.value)}>
