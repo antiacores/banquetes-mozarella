@@ -265,7 +265,7 @@ export default function Rentas() {
 
   return (
     <div className="px-6 py-8 max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <p className="text-xs font-medium text-gold-deep uppercase tracking-wider mb-1">Operación</p>
           <h1 className="font-display text-2xl font-semibold">Rentas</h1>
@@ -283,8 +283,9 @@ export default function Rentas() {
         {rentas.length === 0 ? (
           <p className="px-4 py-8 text-center text-ink-soft text-sm">No hay rentas registradas.</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
+          /* En pantallas chicas cada fila se acomoda como tarjeta, con flex; desde xl vuelve a ser tabla */
+          <table className="block xl:table w-full text-sm">
+            <thead className="hidden xl:table-header-group">
               <tr className="border-b border-line text-left text-xs text-ink-soft uppercase tracking-wide">
                 <th className="px-4 py-3 font-medium">Cliente</th>
                 <th className="px-4 py-3 font-medium">Entrega</th>
@@ -294,26 +295,29 @@ export default function Rentas() {
                 <th className="px-4 py-3"></th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="block xl:table-row-group">
               {rentas.map(r => (
-                <tr key={r.id_renta} className="border-b border-line last:border-0 hover:bg-mist/50">
-                  <td className="px-4 py-3 font-medium">{r.nombre_cliente}</td>
-                  <td className="px-4 py-3 text-ink-soft">
+                <tr key={r.id_renta}
+                  className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5 xl:table-row border-b border-line last:border-0 hover:bg-mist/50">
+                  <td className="order-1 flex-1 basis-[calc(100%-8rem)] xl:px-4 xl:py-3 font-medium">{r.nombre_cliente}</td>
+                  <td className="order-3 xl:px-4 xl:py-3 text-xs xl:text-sm text-ink-soft">
+                    <span className="xl:hidden">Entrega: </span>
                     {new Date(r.fecha_entrega + "T00:00:00").toLocaleDateString("es-MX", {
                       day: "numeric", month: "short"
                     })}
                   </td>
-                  <td className="px-4 py-3 text-ink-soft">
+                  <td className="order-3 xl:px-4 xl:py-3 text-xs xl:text-sm text-ink-soft">
+                    <span className="xl:hidden">Devolución: </span>
                     {r.fecha_devolucion
                       ? new Date(r.fecha_devolucion + "T00:00:00").toLocaleDateString("es-MX", {
                           day: "numeric", month: "short"
                         })
                       : "—"}
                   </td>
-                  <td className="px-4 py-3 text-right font-medium">
+                  <td className="order-2 xl:px-4 xl:py-3 text-right font-medium">
                     ${Number(r.total).toLocaleString("es-MX", { minimumFractionDigits: 2 })}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="order-4 w-full xl:w-auto xl:px-4 xl:py-3">
                     <button
                       onClick={() => { setEditandoEstado(r); setNuevoEstado(r.estado); }}
                       className="group/estado" title="Cambiar estado">
@@ -323,8 +327,8 @@ export default function Rentas() {
                       </Badge>
                     </button>
                   </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-3 justify-end">
+                  <td className="order-5 w-full xl:w-auto xl:px-4 xl:py-3">
+                    <div className="flex flex-wrap xl:flex-nowrap items-center gap-x-4 gap-y-3 xl:gap-3 xl:justify-end">
                       <button onClick={() => abrirEditar(r)}
                         className="flex items-center gap-1 text-xs font-medium text-ink-soft hover:text-ink">
                         <Pencil size={13} /> Editar
@@ -531,8 +535,8 @@ function PanelArticulos({
   return (
     <div className="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4">
       <div className="bg-paper rounded-2xl w-full max-w-3xl flex flex-col" style={{ maxHeight: "90vh" }}>
-        <div className="px-6 pt-6 pb-4 border-b border-line shrink-0">
-          <div className="flex items-center justify-between mb-4">
+        <div className="px-4 sm:px-6 pt-6 pb-4 border-b border-line shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h2 className="font-display text-lg font-semibold">{titulo}</h2>
             {cantSeleccionados > 0 && (
               <span className="text-sm font-medium text-gold-deep">
@@ -569,7 +573,7 @@ function PanelArticulos({
           </div>
         </div>
 
-        <div className="overflow-y-auto flex-1 px-6 py-3">
+        <div className="overflow-y-auto flex-1 px-4 sm:px-6 py-3">
           {articulos.length === 0 ? (
             <p className="text-center text-ink-soft text-sm py-8">No se encontraron artículos.</p>
           ) : (
@@ -580,9 +584,9 @@ function PanelArticulos({
                 const cat    = categorias.find(c => c.id_categoria === a.id_categoria);
                 return (
                   <div key={a.id_articulo}
-                    className={`flex items-center gap-3 px-4 py-2.5 border-b border-line last:border-0
+                    className={`flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 px-4 py-2.5 border-b border-line last:border-0
                                 ${cant > 0 ? "bg-gold-pale/40" : idx % 2 === 0 ? "bg-paper" : "bg-mist/30"}`}>
-                    <div className="flex-1 min-w-0">
+                    <div className="flex-1 basis-full sm:basis-0 min-w-0">
                       <p className="text-sm font-medium truncate">{a.nombre}</p>
                       <p className="text-xs text-ink-soft">{cat?.nombre} · {a.cantidad_disponible} disp.</p>
                     </div>
@@ -607,7 +611,7 @@ function PanelArticulos({
           )}
         </div>
 
-        <div className="px-6 py-4 border-t border-line flex justify-between items-center shrink-0">
+        <div className="px-4 sm:px-6 py-4 border-t border-line flex flex-wrap justify-between items-center gap-2 shrink-0">
           <Boton variante="fantasma" onClick={onAtras}>← Atrás</Boton>
           <div className="flex gap-2">
             <Boton variante="fantasma" onClick={onCancelar}>Cancelar</Boton>

@@ -195,7 +195,7 @@ export default function Articulos() {
 
   return (
     <div className="px-6 py-8 max-w-7xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <p className="text-xs font-medium text-gold-deep uppercase tracking-wider mb-1">Inventario</p>
           <h1 className="font-display text-2xl font-semibold">Artículos</h1>

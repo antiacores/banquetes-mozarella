@@ -110,7 +110,7 @@ export default function Bajas() {
 
   return (
     <div className="px-6 py-8 max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <p className="text-xs font-medium text-gold-deep uppercase tracking-wider mb-1">Inventario</p>
           <h1 className="font-display text-2xl font-semibold">
@@ -129,7 +129,7 @@ export default function Bajas() {
 
       {/* Filtro por estado — solo jefe */}
       {puedeEditar && (
-        <div className="flex gap-2 mb-4">
+        <div className="flex flex-wrap gap-2 mb-4">
           {["", "pendiente", "aprobada", "rechazada"].map(estado => (
             <button key={estado}
               onClick={() => setFiltroEstado(estado)}
@@ -145,8 +145,9 @@ export default function Bajas() {
       )}
 
       <div className="bg-paper rounded-xl border border-line overflow-hidden">
-        <table className="w-full text-sm">
-          <thead>
+        {/* En pantallas chicas cada fila se acomoda como tarjeta, con flex; desde lg vuelve a ser tabla */}
+        <table className="block lg:table w-full text-sm">
+          <thead className="hidden lg:table-header-group">
             <tr className="border-b border-line text-left text-xs text-ink-soft uppercase tracking-wide">
               <th className="px-4 py-3 font-medium">Artículo</th>
               <th className="px-4 py-3 font-medium text-right">Cant.</th>
@@ -157,27 +158,30 @@ export default function Bajas() {
               <th className="px-4 py-3"></th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="block lg:table-row-group">
             {bajas.map(b => (
               <tr key={b.id_baja}
-                className={`border-b border-line last:border-0 group hover:bg-mist/50 ${
+                className={`flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5 lg:table-row
+                            border-b border-line last:border-0 group hover:bg-mist/50 ${
                   b.estado_autorizacion === "pendiente" ? "bg-gold-pale/20" : ""
                 }`}>
-                <td className="px-4 py-3 font-medium">{b.nombre_articulo}</td>
-                <td className="px-4 py-3 text-right">{b.cantidad}</td>
-                <td className="px-4 py-3">
+                <td className="flex-1 basis-[calc(100%-8rem)] lg:px-4 lg:py-3 font-medium">{b.nombre_articulo}</td>
+                <td className="lg:px-4 lg:py-3 text-right">
+                  <span className="lg:hidden text-xs text-ink-soft">Cant. </span>{b.cantidad}
+                </td>
+                <td className="lg:px-4 lg:py-3">
                   <Badge tono={TONO_MOTIVO[b.motivo]}>{b.motivo}</Badge>
                 </td>
-                <td className="px-4 py-3 text-ink-soft text-xs">
-                  {b.nombre_trabajador || "—"}
+                <td className="lg:px-4 lg:py-3 text-ink-soft text-xs">
+                  <span className="lg:hidden">Trabajador: </span>{b.nombre_trabajador || "—"}
                 </td>
-                <td className="px-4 py-3 text-ink-soft">
+                <td className="lg:px-4 lg:py-3 text-xs lg:text-sm text-ink-soft">
                   {new Date(b.fecha + "T00:00:00").toLocaleDateString("es-MX", {
                     day: "numeric", month: "short",
                   })}
                 </td>
                 {puedeEditar && (
-                  <td className="px-4 py-3">
+                  <td className="lg:px-4 lg:py-3">
                     {b.estado_autorizacion === "pendiente" ? (
                       <button
                         onClick={() => { setModalAutorizar(b); setNotasJefe(""); }}
@@ -191,7 +195,7 @@ export default function Bajas() {
                     )}
                   </td>
                 )}
-                <td className="px-4 py-3 text-right">
+                <td className="ml-auto lg:px-4 lg:py-3 text-right">
                   {puedeEditar && (
                     <button
                       onClick={() => setConfirmarEliminar(b)}
@@ -203,9 +207,9 @@ export default function Bajas() {
               </tr>
             ))}
             {bajas.length === 0 && (
-              <tr>
+              <tr className="block lg:table-row">
                 <td colSpan={puedeEditar ? 7 : 6}
-                  className="px-4 py-8 text-center text-ink-soft">
+                  className="block lg:table-cell px-4 py-8 text-center text-ink-soft">
                   No hay bajas registradas.
                 </td>
               </tr>
@@ -298,7 +302,7 @@ export default function Bajas() {
               <Input value={notasJefe} onChange={e => setNotasJefe(e.target.value)}
                 placeholder="Motivo de aprobación o rechazo..." />
             </Campo>
-            <div className="flex gap-2 justify-end">
+            <div className="flex flex-wrap gap-2 justify-end">
               <Boton variante="fantasma" onClick={() => setModalAutorizar(null)}>Cancelar</Boton>
               <button
                 onClick={() => autorizar(modalAutorizar.id_baja, "rechazar")}

@@ -74,7 +74,7 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-base font-semibold">Lista de cajón</h3>
         {!soloLectura && (
           <div className="flex gap-2">
@@ -91,8 +91,9 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
       </div>
 
       <div className="bg-paper rounded-xl border border-line overflow-hidden">
-        <table className="w-full text-sm">
-          <thead>
+        {/* En pantallas chicas cada fila se acomoda como tarjeta, con flex; desde sm vuelve a ser tabla */}
+        <table className="block sm:table w-full text-sm">
+          <thead className="hidden sm:table-header-group">
             <tr className="border-b border-line text-left text-xs text-ink-soft uppercase tracking-wide">
               <th className="px-3 py-2.5 font-medium">#</th>
               <th className="px-3 py-2.5 font-medium">Artículo</th>
@@ -101,14 +102,15 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
               {!soloLectura && <th className="px-3 py-2.5"></th>}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="block sm:table-row-group">
             {items.map((item, idx) => (
               <tr key={item.id_cajon}
-                className="border-b border-line last:border-0 group hover:bg-mist/30">
-                <td className="px-3 py-2 text-xs text-ink-soft">{idx + 1}</td>
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 sm:table-row
+                           border-b border-line last:border-0 group hover:bg-mist/30">
+                <td className="order-1 sm:px-3 sm:py-2 text-xs text-ink-soft">{idx + 1}</td>
 
                 {/* Nombre editable */}
-                <td className="px-3 py-2">
+                <td className="order-1 flex-1 basis-[calc(100%-5rem)] sm:px-3 sm:py-2">
                   {!soloLectura ? (
                     <input
                       value={item.nombre}
@@ -126,7 +128,8 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
                 </td>
 
                 {/* Cantidad editable */}
-                <td className="px-3 py-2 text-right">
+                <td className="order-3 flex items-center gap-1.5 sm:table-cell sm:px-3 sm:py-2 text-right">
+                  <span className="sm:hidden text-xs text-ink-soft">Cant.</span>
                   {!soloLectura ? (
                     <input
                       type="number" min="0"
@@ -147,7 +150,8 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
                 </td>
 
                 {/* Modelo/Color editable */}
-                <td className="px-3 py-2">
+                <td className="order-3 flex-1 flex items-center gap-1.5 sm:table-cell sm:px-3 sm:py-2">
+                  <span className="sm:hidden text-xs text-ink-soft">Modelo</span>
                   {!soloLectura ? (
                     <input
                       value={item.modelo_color ?? ""}
@@ -166,7 +170,7 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
                 </td>
 
                 {!soloLectura && (
-                  <td className="px-3 py-2 text-right">
+                  <td className="order-2 sm:px-3 sm:py-2 text-right">
                     <button onClick={() => eliminar(item.id_cajon)}
                       className="text-ink-soft hover:text-alert opacity-0 group-hover:opacity-100 transition-opacity">
                       <Trash2 size={13} />
