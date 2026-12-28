@@ -199,7 +199,7 @@ export default function Bajas() {
                   {puedeEditar && (
                     <button
                       onClick={() => setConfirmarEliminar(b)}
-                      className="text-ink-soft hover:text-alert opacity-0 group-hover:opacity-100 transition-opacity">
+                      className="text-ink-soft hover:text-alert opacity-0 group-hover:opacity-100 tactil:opacity-100 tactil:p-2 tactil:-m-2 transition-opacity">
                       <Trash2 size={14} />
                     </button>
                   )}

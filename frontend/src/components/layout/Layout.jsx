@@ -119,7 +119,7 @@ export default function Layout() {
               <p className="text-xs font-medium truncate">{usuario?.nombre}</p>
               <p className="text-xs text-ink-soft capitalize">{usuario?.perfil}</p>
             </div>
-            <KeyRound size={13} className="text-ink-soft opacity-0 group-hover:opacity-60
+            <KeyRound size={13} className="text-ink-soft opacity-0 group-hover:opacity-60 tactil:opacity-60
                                            transition-opacity ml-auto shrink-0" />
           </button>
 

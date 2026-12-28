@@ -272,13 +272,13 @@ export default function Articulos() {
                     <>
                       <button onClick={e => quitarImagen(art.id_articulo, e)}
                         className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-ink/60 text-white
-                                   flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                                   flex items-center justify-center opacity-0 group-hover:opacity-100 tactil:opacity-100 transition-opacity"
                         title="Quitar imagen">
                         <X size={12} />
                       </button>
                       <button onClick={e => abrirSelectorImagen(art, e)}
                         className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-ink/60 text-white
-                                   flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                                   flex items-center justify-center opacity-0 group-hover:opacity-100 tactil:opacity-100 transition-opacity"
                         title="Cambiar imagen">
                         <Image size={12} />
                       </button>

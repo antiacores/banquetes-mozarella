@@ -377,7 +377,7 @@ export default function DetalleEvento() {
                                   : "—"}
                             </span>
                             {!esFinalizado && (
-                              <Pencil size={11} className="opacity-0 group-hover/precio:opacity-60 text-ink-soft" />
+                              <Pencil size={11} className="opacity-0 group-hover/precio:opacity-60 tactil:opacity-60 text-ink-soft" />
                             )}
                           </button>
                         )}
@@ -386,7 +386,7 @@ export default function DetalleEvento() {
                     {puedeEditar && !esFinalizado && (
                       <td className="order-2 sm:px-3 sm:py-2.5 text-right">
                         <button onClick={() => eliminarDetalle(d.id_detalle)}
-                          className="text-ink-soft hover:text-alert opacity-0 group-hover/row:opacity-100 transition-opacity">
+                          className="text-ink-soft hover:text-alert opacity-0 group-hover/row:opacity-100 tactil:opacity-100 tactil:p-2 tactil:-m-2 transition-opacity">
                           ✕
                         </button>
                       </td>
@@ -465,7 +465,7 @@ export default function DetalleEvento() {
                                 <span className={c.precio != null ? "text-gold-deep font-medium" : "text-ink-soft"}>
                                   {c.precio != null ? `$${Number(c.precio).toLocaleString("es-MX")}` : "—"}
                                 </span>
-                                <Pencil size={11} className="opacity-0 group-hover/precio:opacity-60 text-ink-soft" />
+                                <Pencil size={11} className="opacity-0 group-hover/precio:opacity-60 tactil:opacity-60 text-ink-soft" />
                               </button>
                             )}
                           </td>
