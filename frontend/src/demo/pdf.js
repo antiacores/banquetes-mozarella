@@ -2,7 +2,7 @@
  * PDF sencillos para la demo, armados en el navegador.
  * Los del sistema real los genera app/routers/pdfs.py.
  */
-import LOGO_B64 from "../assets/logo.js";
+import { MARCA } from "../lib/marca";
 
 const ANCHO = 612, ALTO = 792; // carta, en puntos
 const BEIGE = "0.839 0.824 0.784", OSCURO = "0.29 0.27 0.25", NEGRO = "0.1 0.1 0.1", BLANCO = "1 1 1";
@@ -28,7 +28,7 @@ function texto(t, x, y, { tam = 9, negrita = false, color = NEGRO, alinear = "iz
 
 async function logoJpeg() {
   const img = new Image();
-  img.src = LOGO_B64;
+  img.src = MARCA.logo;
   await img.decode();
   const lienzo = document.createElement("canvas");
   lienzo.width = img.naturalWidth * 2;
