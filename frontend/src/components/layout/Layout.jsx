@@ -7,7 +7,7 @@ import {
 import { useAuth, esJefe } from "../../lib/AuthContext";
 import { api, MODO_DEMO } from "../../lib/api";
 import { Modal, Campo, Input, Boton } from "../ui";
-import LOGO_B64 from "../../assets/logo.js";
+import { MARCA } from "../../lib/marca";
 
 const ITEMS_JEFE = [
   { to: "/",           label: "Dashboard", icono: LayoutDashboard },
@@ -102,7 +102,7 @@ export default function Layout() {
     return (
       <div className="flex flex-col h-full">
         <div className="px-4 pt-6 pb-4">
-          <img src={LOGO_B64} alt="Eventos Mozzarella" className="w-full max-w-[130px] mb-6" />
+          <img src={MARCA.logo} alt={MARCA.nombre} className="w-full max-w-[130px] mb-6" />
           <NavItems items={items} onClick={onNav} />
         </div>
         <div className="mt-auto px-4 pb-6 border-t border-line pt-4">
@@ -143,7 +143,7 @@ export default function Layout() {
 
       <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-paper border-b border-line
                       px-4 py-3 flex items-center justify-between">
-        <img src={LOGO_B64} alt="Eventos Mozzarella" className="h-8 w-auto" />
+        <img src={MARCA.logo} alt={MARCA.nombre} className="h-8 w-auto" />
         <button onClick={() => setMenuAbierto(true)}><Menu size={22} /></button>
       </div>
 
@@ -153,7 +153,7 @@ export default function Layout() {
           <div className="bg-paper w-64 h-full flex flex-col"
             onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between px-4 py-4 border-b border-line">
-              <img src={LOGO_B64} alt="Eventos Mozzarella" className="h-8 w-auto" />
+              <img src={MARCA.logo} alt={MARCA.nombre} className="h-8 w-auto" />
               <button onClick={() => setMenuAbierto(false)}><X size={20} /></button>
             </div>
             <div className="flex-1 overflow-y-auto">

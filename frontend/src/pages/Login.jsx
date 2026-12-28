@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/AuthContext";
 import { MODO_DEMO } from "../lib/api";
-import LOGO_B64 from "../assets/logo.js";
+import { MARCA } from "../lib/marca";
 
 export default function Login() {
   const { login, entrarDemo } = useAuth();
@@ -40,7 +40,7 @@ export default function Login() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex justify-center mb-8">
-          <img src={LOGO_B64} alt="Eventos Mozzarella" className="h-16 w-auto" />
+          <img src={MARCA.logo} alt={MARCA.nombre} className="h-16 w-auto" />
         </div>
 
         {MODO_DEMO ? (
@@ -112,7 +112,7 @@ export default function Login() {
         )}
 
         <p className="text-xs text-ink-soft text-center mt-4">
-          Eventos Mozzarella © {new Date().getFullYear()}
+          {MARCA.nombre} © {new Date().getFullYear()}
         </p>
       </div>
     </div>

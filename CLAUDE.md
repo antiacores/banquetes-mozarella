@@ -42,6 +42,7 @@ No hay pruebas automáticas. Prueba a mano el flujo que cambies, con una base lo
 ## Demo en el navegador
 
 - `frontend/src/demo` simula la API con datos ficticios cuando `VITE_MODO_DEMO=true`. Sin esa variable no se incluye en la publicación.
+- La demo usa una marca inventada (`lib/marca.js`, `demo/logo.svg` y `demo/public/icono.png`); el logo del cliente no debe aparecer ahí.
 - Nunca pongas esa variable en el proyecto de Vercel que usa el cliente.
 - Si cambias una regla o ruta en `app/routers`, actualiza también `demo/servidor.js`.
 
