@@ -139,7 +139,7 @@ export default function Eventos() {
             >
               <Badge tono={TONO_ESTADO[ev.estado] || "neutro"}>
                 {ev.estado}
-                <Pencil size={10} className="inline ml-1 opacity-0 group-hover/estado:opacity-60" />
+                <Pencil size={10} className="inline ml-1 opacity-0 group-hover/estado:opacity-60 tactil:opacity-60" />
               </Badge>
             </button>
           ) : (
@@ -154,7 +154,7 @@ export default function Eventos() {
         {puedeEditar && (
           <button
             onClick={() => setConfirmarEliminar({ id: ev.id_evento, nombre: ev.nombre_cliente || "este evento" })}
-            className="text-ink-soft hover:text-alert opacity-0 group-hover:opacity-100 transition-opacity"
+            className="text-ink-soft hover:text-alert opacity-0 group-hover:opacity-100 tactil:opacity-100 tactil:p-2 tactil:-m-2 transition-opacity"
             title="Eliminar evento"
           >
             <Trash2 size={15} />

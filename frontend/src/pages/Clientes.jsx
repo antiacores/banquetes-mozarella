@@ -160,13 +160,13 @@ export default function Clientes() {
                   )}
                   <button onClick={() => abrirEditar(c)}
                     className="p-1.5 rounded hover:bg-mist text-ink-soft hover:text-ink
-                               opacity-0 group-hover:opacity-100 transition-opacity">
+                               opacity-0 group-hover:opacity-100 tactil:opacity-100 transition-opacity">
                     <Pencil size={14} />
                   </button>
                   <button
                     onClick={() => setConfirmarEliminar({ id: c.id_cliente, nombre: c.nombre })}
                     className="p-1.5 rounded hover:bg-alert-pale text-ink-soft hover:text-alert
-                               opacity-0 group-hover:opacity-100 transition-opacity">
+                               opacity-0 group-hover:opacity-100 tactil:opacity-100 transition-opacity">
                     <Trash2 size={14} />
                   </button>
                   <button onClick={() => verDetalle(c.id_cliente)}>

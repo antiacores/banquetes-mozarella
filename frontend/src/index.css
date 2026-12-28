@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Pantallas sin cursor (celular, tablet): ahí nada puede depender del hover */
+@custom-variant tactil (@media (hover: none));
+
 @theme {
   --color-paper: #ffffff;
   --color-mist: #f7f6f4;

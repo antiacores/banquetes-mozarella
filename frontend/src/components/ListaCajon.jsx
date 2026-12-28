@@ -172,7 +172,7 @@ export default function ListaCajon({ idEvento, soloLectura = false }) {
                 {!soloLectura && (
                   <td className="order-2 sm:px-3 sm:py-2 text-right">
                     <button onClick={() => eliminar(item.id_cajon)}
-                      className="text-ink-soft hover:text-alert opacity-0 group-hover:opacity-100 transition-opacity">
+                      className="text-ink-soft hover:text-alert opacity-0 group-hover:opacity-100 tactil:opacity-100 tactil:p-2 tactil:-m-2 transition-opacity">
                       <Trash2 size={13} />
                     </button>
                   </td>

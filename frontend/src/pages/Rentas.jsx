@@ -323,7 +323,7 @@ export default function Rentas() {
                       className="group/estado" title="Cambiar estado">
                       <Badge tono={TONO_ESTADO[r.estado] || "neutro"}>
                         {r.estado}
-                        <Pencil size={10} className="inline ml-1 opacity-0 group-hover/estado:opacity-60" />
+                        <Pencil size={10} className="inline ml-1 opacity-0 group-hover/estado:opacity-60 tactil:opacity-60" />
                       </Badge>
                     </button>
                   </td>
